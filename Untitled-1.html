@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trung Thu - Bé Chi Xinh Đẹp</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at 20% 10%,#10223a 0%, #08121b 40%, #05060b 100%);
+  color:#fff;
+  font-family:'Segoe UI',system-ui,Arial;
+  text-align:center;
+  overflow:hidden;
+}
+.moon{
+  position:absolute;
+  right:12%;
+  top:10%;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#fff8d6,#f0e8b8);
+  box-shadow:0 0 40px rgba(255,240,180,0.25);
+}
+.lantern{
+  position:absolute;
+  left:50%;
+  top:30%;
+  transform-origin:center;
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+  0%{transform:translate(-50%,0) rotate(-3deg);}
+  50%{transform:translate(-50%,18vh) rotate(3deg);}
+  100%{transform:translate(-50%,0) rotate(-3deg);}
+}
+h1{
+  font-size:28px;
+  margin-top:55vh;
+  letter-spacing:0.5px;
+}
+p{
+  font-size:18px;
+  opacity:0.95;
+}
+.hearts{
+  position:absolute;
+  left:10%;
+  top:65%;
+  width:80%;
+  height:30vh;
+  pointer-events:none;
+}
+.heart{
+  position:absolute;
+  will-change:transform,opacity;
+  animation:rise 5s linear infinite;
+  opacity:0.9;
+}
+@keyframes rise{
+  0%{transform:translateY(0) scale(.6);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-30vh) scale(1.2);opacity:0;}
+}
+.footer{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:18px;
+  font-size:13px;
+  color:#f6e7d6;
+  opacity:0.9;
+}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+
+<!-- Đèn lồng 1 -->
+<div class="lantern" style="--i:0;left:30%;">
+  <svg width="120" height="200" viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+    <g>
+      <ellipse cx="60" cy="100" rx="42" ry="70" fill="#ffb86b"/>
+      <rect x="54" y="8" width="12" height="30" rx="4" fill="#a85c2a" />
+      <g transform="translate(0,120)" opacity="0.9">
+        <rect x="30" y="0" width="60" height="8" rx="4" fill="#a85c2a"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<!-- Đèn lồng 2 -->
+<div class="lantern" style="--i:1;left:70%;top:40%;animation-duration:7s">
+  <svg width="100" height="180" viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+    <g>
+      <ellipse cx="60" cy="100" rx="38" ry="68" fill="#ff8fa3"/>
+      <rect x="54" y="8" width="12" height="28" rx="4" fill="#7a3b2a" />
+      <g transform="translate(0,120)" opacity="0.9">
+        <rect x="30" y="0" width="60" height="8" rx="4" fill="#7a3b2a"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<h1>Chúc em Trung thu vui vẻ, Bé Chi Xinh Đẹp 💖</h1>
+<p>Chúc em luôn ngọt như kẹo và yêu anh hơn nữa.</p>
+
+<div class="footer">— Gửi tặng Bé Chi Xinh Đẹp —</div>
+
+<script>
+// hiệu ứng tim bay
+const hearts=document.getElementById('hearts');
+for(let i=0;i<8;i++){
+  const s=20+Math.random()*30;
+  const e=document.createElement('div');
+  e.className='heart';
+  e.style.width=s+'px';
+  e.style.height=s+'px';
+  e.style.left=(Math.random()*90)+'%';
+  e.style.bottom='0';
+  e.style.opacity=0;
+  e.style.background='radial-gradient(circle at 35% 30%,#fff, #ff8fa3)';
+  e.style.clipPath='path("M10 30 C 10 10, 40 10, 40 30 C 40 50, 20 70, 20 70 C 20 70, 0 50, 0 30 C 0 10, 30 10, 30 30")';
+  e.style.transform='translateY(0)';
+  e.style.animationDelay=(Math.random()*4)+'s';
+  hearts.appendChild(e);
+}
+
+// âm thanh piano nhẹ nhàng
+try{
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  function playNote(freq,t,dur){
+    const o=ctx.createOscillator();
+    const g=ctx.createGain();
+    o.type='sine';
+    o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001, ctx.currentTime+t);
+    g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime+t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+t+dur);
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(ctx.currentTime+t);
+    o.stop(ctx.currentTime+t+dur+0.02);
+  }
+  const scale=[440,494,523,587,659];
+  let time=0;
+  for(let i=0;i<12;i++){
+    playNote(scale[i%scale.length]/(i%2?1.5:1), time, 0.7);
+    time+=0.75;
+  }
+}catch(e){console.log('audio unavailable',e);}
+</script>
+</body>
+</html>
